@@ -172,9 +172,13 @@ function Profile() {
               <h3>{user?.email || "Не указан"}</h3>
             </div>
 
-            <div className="seller-profile-info-item seller-profile-full">
+            <div className="seller-profile-info-item ">
               <span>Адрес пункта передачи</span>
               <h3>{user?.adres || "Не указан"}</h3>
+            </div>
+            <div className="seller-profile-info-item">
+              <span>Город</span>
+              <h3>{user?.city || "Не указан"}</h3>
             </div>
 
             <div className="seller-profile-info-item seller-profile-full">
@@ -296,7 +300,18 @@ function Profile() {
               }
               placeholder="Введите адрес"
             />
-
+            <label>Город</label>
+            <input
+              type="text"
+              value={editingProfile.city}
+              onChange={(e) =>
+                setEditingProfile({
+                  ...editingProfile,
+                  adres: e.target.value,
+                })
+              }
+              placeholder="Введите адрес"
+            />
             <button
               type="submit"
               className="seller-business-modal-save"

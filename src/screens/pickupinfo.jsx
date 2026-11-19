@@ -12,6 +12,7 @@ function Pickupinfo() {
   const [surname, setSurname] = useState("");
   const [phone, setPhone] = useState("");
   const [adres, setAdres] = useState("");
+  const [city, setCity] = useState("");
   const [loading, setLoading] = useState(false);
 
   useEffect(() => {
@@ -54,6 +55,7 @@ function Pickupinfo() {
         setUser(currentUser);
         setName(currentUser.firstname || "");
         setSurname(currentUser.lastname || "");
+        setCity(currentUser.city || "");
         setPhone(currentUser.numberphone || "");
         setAdres(
           currentUser.adres === "Адреса нет" ? "" : currentUser.adres || "",
@@ -86,6 +88,7 @@ function Pickupinfo() {
         firstname: name.trim(),
         lastname: surname.trim(),
         numberphone: phone.trim(),
+        city: city.trim(),
         adres: adres.trim(),
         status: "Ожидание",
       });
@@ -177,6 +180,15 @@ function Pickupinfo() {
                 value={adres}
                 onChange={(e) => setAdres(e.target.value)}
               />
+            </div>
+
+            <div className="checkout-field">
+              <label>Город</label>
+              <select value={city} onChange={(e) => setCity(e.target.value)}>
+                <option value="">Выберите город</option>
+                <option value="Бишкек">Бишкек</option>
+                <option value="Ош">Ош</option>
+              </select>
             </div>
 
             <button
