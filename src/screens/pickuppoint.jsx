@@ -20,7 +20,6 @@ function Pickuppoint() {
 
   const getBuyerId = (order) => order.buyerid || order.buyerId || order.userId;
 
-  // Загружаем пункт передачи, покупателей и заказы
   const getOrders = async () => {
     try {
       const uid = localStorage.getItem("uid")?.replaceAll('"', "");
@@ -46,7 +45,6 @@ function Pickuppoint() {
 
       const ordersResponse = await axios.get(ORDERS_URL);
 
-      // Загружаем обычные заказы и возвраты выбранного пункта
       const pickupOrders = ordersResponse.data.filter(
         (order) =>
           String(order.pickupId) === String(pickup.id) ||
@@ -95,12 +93,10 @@ function Pickuppoint() {
     return [order.orderstatus];
   };
 
-  // Проверяем, является ли заказ возвратом
   const isReturn = (order) =>
     String(order.returnPickupId) === String(currentPickup?.id) &&
     ["Ожидание возврата", "Возврат оформлен"].includes(order.orderstatus);
 
-  // Заказы, которые находятся в пункте передачи или ожидают курьера
   const isWaiting = (order) => {
     if (isReturn(order)) return false;
 
@@ -109,7 +105,6 @@ function Pickuppoint() {
     );
   };
 
-  // Завершённые обычные заказы и подтверждённые возвраты
   const isCompleted = (order) =>
     [
       "Получено",
@@ -284,7 +279,7 @@ function Pickuppoint() {
     }
   };
 
-  // Отдать заказ покупателю (самовывоз)
+  // Отдать заказ  (самовывоз)
   const giveOrderToBuyer = async (order) => {
     try {
       const latestResponse = await axios.get(`${ORDERS_URL}/${order.id}`);
